@@ -10,3 +10,15 @@
  **Functions used in C:**
 
  * write
+ * [signal](https://github.com/mlanca-c/Minitalk/wiki/Used-Functions#signal)
+ * [sigemptyset](https://github.com/mlanca-c/Minitalk/wiki/Used-Functions#sigemptyset)
+ * [sigaddset](https://github.com/mlanca-c/Minitalk/wiki/Used-Functions#sigaddset)
+ * [sigaction](https://github.com/mlanca-c/Minitalk/wiki/Used-Functions#sigaction)
+ * [kill](https://github.com/mlanca-c/Minitalk/wiki/Used-Functions#kill)
+ * [getpid](https://github.com/mlanca-c/Minitalk/wiki/Used-Functions#getpid)
+ * malloc
+ * free
+ * [pause](https://github.com/mlanca-c/Minitalk/wiki/Used-Functions#pause)
+ * [sleep](https://github.com/mlanca-c/Minitalk/wiki/Used-Functions#sleep)
+ * [usleep](https://github.com/mlanca-c/Minitalk/wiki/Used-Functions#usleep)
+ * exit
