@@ -242,11 +242,11 @@
 
  In Step 2, an ASCII character is converted to signals. In this step, signals are turned into an ASCII character. This program is somehow the reverse logic of the previous step:
  * Instead of starting a character with the value **0**. The program initiates that character to the number **0xFF** - which is 255 in decimal. This number is the maximum possible value 8 bits can have (11111111 in binary).
- * Then when server receives a signal from client, the function `handler_sigusr()` is called. This function works with two static variables one **int**, that represents the number of bits, and one **char** that is the character whose bits server is receiving.
- * If the signal client sent server is SIGUSR1 - that represents 0 for client - then the program uses the **^** operator. If the signal was instead SIGUSR2 - representing 1 - the used operator would be **|**.
+ * Then when server receives a signal from client, the function `handler_sigusr()` is called. This function works with two static variables: one **int**, that represents the number of bits, and one **char** that is the character whose bits server is receiving.
+ * If the signal client sent server is SIGUSR1 - that represents 1 for client - then the program uses the **^** operator. If the signal was instead SIGUSR2 - representing 0 - the used operator would be **|**.
  * So when the program compares the first letfmost bit - again it'll use 128 for that - this would happen:
-     * if 0 - **SIGUSR1** - was sent by client: c = c ^ (0x80 >> 0) -> c = 255 ^ (128) = 127 -> 11111111 ^ 10000000 = 01111111 (0 at the leftmost bit)
-     * if 1 - **SIGUSR2** - was sent by client: c = c | (0x80 >> 0) -> c = 255 | (128) = 255 -> 11111111 | 10000000 = 11111111 (1 at the leftmost bit)
+     * if 0 - **SIGUSR2** - was sent by client: c = c ^ (0x80 >> 0) -> c = 255 ^ (128) = 127 -> 11111111 ^ 10000000 = 01111111 (0 at the leftmost bit)
+     * if 1 - **SIGUSR1** - was sent by client: c = c | (0x80 >> 0) -> c = 255 | (128) = 255 -> 11111111 | 10000000 = 11111111 (1 at the leftmost bit)
 
  Because I wanted to start simple, I just made **client** send - and **server** receive - one character at once: 
 
