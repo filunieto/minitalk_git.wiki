@@ -228,13 +228,13 @@
 
  This third step focuses on just that. By using the `^` and the `|` operators, the program is able to convert the signals to a character.
 
- > The **OR** (|) operator compares two bits and generates a result of 1 if the bits are complementary. Otherwise it returns 0. 
+ > The **OR** (|) operator compares two bits and generates a result of 1 if on of the or both are 1. if both are 0, it returns 0. 
  >
  > 10000000 | 11111111 = 11111111 [128 | 255 = 255]
  >
- > 01000000 | 10000000 = 00000000 [64 | 128 = 0]
+ > 01000000 | 10000000 = 11000000 [64 | 128 = 192]
 
- > The **EXCLUSIVE-OR** (^) operator compares two bits and generates a result of 0 if the bits are complementary. Otherwise it returns 0. 
+ > The **EXCLUSIVE-OR** (^) operator compares two bits and generates 1 if they are different. Otherwise it returns 0. 
  >
  > 10000000 ^ 11111111 = 01111111 [128 ^ 255 = 127]
  >
